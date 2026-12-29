@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://procurement-management-system-production.up.railway.app/api'
+  apiUrl: 'https://procurement-backend-xjx6.onrender.com/api'
 };
