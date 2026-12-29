@@ -3,14 +3,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PurchaseRequisition } from '../models/requisition.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RequisitionService {
 
-  private readonly baseUrl =
-    'https://procurement-management-system-production.up.railway.app/api/requisitions';
+  private readonly baseUrl = `${environment.apiUrl}/requisitions`;
 
   constructor(private http: HttpClient) {}
 
