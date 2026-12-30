@@ -53,6 +53,15 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
+        if (supplierRepository.count() > 0
+                || productRepository.count() > 0
+                || requisitionRepository.count() > 0
+                || quotationRepository.count() > 0
+                || purchaseOrderRepository.count() > 0) {
+            log.info("DataInitializer skipped: database already initialized.");
+            return;
+        }
+
         List<Supplier> suppliers = seedSuppliers();
         List<Product> products = seedProducts();
         List<PurchaseRequisition> requisitions = seedRequisitions(products);
