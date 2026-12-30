@@ -211,7 +211,7 @@ records and a detail page. 5. **Update:** an existing record being
 edited and the persisted updated value. 6. **Delete/status:** permitted
 deletion or status-based cancellation/deactivation and resulting list.
 7. **API/backend:** Postman request and response for at least one GET,
-POST, PUT and DELETE/status operation. 8. **Database:** MySQL tables,
+POST, PUT and DELETE/status operation. 8. **Database:** PostgreSQL tables,
 sample rows and foreign-key relationship evidence.
 
 Screenshots should be captured from the implemented application; do not

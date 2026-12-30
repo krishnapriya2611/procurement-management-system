@@ -52,7 +52,7 @@ login/security module is not required.
 6.  Dashboard summaries for open requisitions, quotations awaiting
     review and open purchase orders.
 7.  Validated forms, searchable lists, detail views and CRUD operations.
-8.  Persistence in MySQL through Spring Boot REST APIs.
+8.  Persistence in PostgreSQL through Spring Boot REST APIs.
 9.  API testing using Postman and UI testing in the browser.
 
 ### Out of scope
@@ -194,7 +194,7 @@ five-entity limit revisited.
 
 ## 10. Non-functional requirements
 
--   Persist valid data in MySQL across application restarts.
+-   Persist valid data in PostgreSQL across application restarts.
 -   Keep frontend, REST API, business logic and persistence
     responsibilities separated.
 -   Provide clear validation and error feedback.
@@ -213,7 +213,7 @@ five-entity limit revisited.
 -   Deletion of a supplier referenced by an order is prevented with a
     meaningful message.
 -   Dashboard counts reflect backend records.
--   Angular calls the actual Spring Boot API and data persists in MySQL.
+-   Angular calls the actual Spring Boot API and data persists in PostgreSQL.
 
 ## 12. Testing scenarios
 
@@ -248,7 +248,7 @@ five-entity limit revisited.
 
 -   Angular frontend source.
 -   Spring Boot REST API source.
--   MySQL schema and sample-data script.
+-   PostgreSQL schema and sample-data script.
 -   README with setup/run instructions.
 -   API endpoint summary and Postman collection, if available.
 -   Evidence screenshots: project setup, dashboard, create, read/list,

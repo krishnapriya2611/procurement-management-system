@@ -351,11 +351,11 @@ public class BackendScenarioTests {
         Quotation quotation = quotationService.getQuotationById(createdQuotationId);
         PurchaseOrder po = purchaseOrderService.getPurchaseOrderById(createdPoId);
 
-        assertNotNull(supplier, "Supplier must persist in MySQL database");
-        assertNotNull(product, "Product must persist in MySQL database");
-        assertNotNull(req, "PurchaseRequisition must persist in MySQL database");
-        assertNotNull(quotation, "Quotation must persist in MySQL database");
-        assertNotNull(po, "PurchaseOrder must persist in MySQL database");
+        assertNotNull(supplier, "Supplier must persist in PostgreSQL database");
+        assertNotNull(product, "Product must persist in PostgreSQL database");
+        assertNotNull(req, "PurchaseRequisition must persist in PostgreSQL database");
+        assertNotNull(quotation, "Quotation must persist in PostgreSQL database");
+        assertNotNull(po, "PurchaseOrder must persist in PostgreSQL database");
 
         assertEquals("SUP-" + uniqueId, supplier.getSupplierCode());
         assertEquals("SKU-" + uniqueId, product.getSku());

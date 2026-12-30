@@ -9,7 +9,7 @@ The system uses a three-layer web architecture:
 1.  **Frontend:** Angular components, forms, routing and services.
 2.  **Backend:** Spring Boot REST controllers, service classes and
     Spring Data JPA repositories.
-3.  **Database:** MySQL relational database using InnoDB tables.
+3.  **Database:** PostgreSQL relational database (Supabase).
 
 The Angular application communicates with the Spring Boot backend using
 JSON over HTTP. The backend validates requests, applies procurement
@@ -57,7 +57,7 @@ business rules and persists data through JPA.
                 |
                 v
 +------------------------------+
-|          MySQL               |
+|     PostgreSQL (Supabase)    |
 |                              |
 | Supplier                     |
 | Product                      |
@@ -143,7 +143,7 @@ Responsibilities: - **Controller:** maps HTTP endpoints, accepts request
 DTOs and returns responses. - **Service:** applies validation and
 business rules, coordinates related records and transactions. -
 **Repository:** performs database access through Spring Data JPA. -
-**Entity:** maps Java objects to MySQL tables. - **DTO:** defines API
+**Entity:** maps Java objects to PostgreSQL tables. - **DTO:** defines API
 request/response shapes and avoids exposing persistence details
 unnecessarily. - **Exception handling:** returns consistent JSON errors
 and appropriate HTTP status codes.
@@ -177,7 +177,7 @@ summaries, quotation comparison and status updates.
 
 ## 6. Database architecture
 
-Use MySQL InnoDB tables with: - Auto-generated primary keys where
+Use PostgreSQL tables with: - Auto-generated primary keys where
 appropriate. - Foreign keys for the relationships below. - Unique
 constraints for business identifiers. - NOT NULL constraints for
 mandatory fields. - Suitable DECIMAL, DATE and DATETIME types. - Indexes
@@ -240,7 +240,7 @@ unless approved.
 
 -   Angular CLI and IDE.
 -   Spring Boot and Maven (`pom.xml`).
--   MySQL and MySQL Workbench.
+-   PostgreSQL and Supabase / pgAdmin.
 -   Postman for API verification.
 -   Browser developer tools for frontend debugging.
 -   Git/GitHub for source control.
@@ -249,7 +249,7 @@ unless approved.
 
 -   Configure the Angular API base URL to point to the Spring Boot
     server.
--   Configure Spring Boot datasource properties for the local MySQL
+-   Configure Spring Boot datasource properties for the PostgreSQL
     database.
 -   Keep credentials outside committed source code; use local
     environment/configuration values.

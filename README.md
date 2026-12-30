@@ -9,7 +9,7 @@ Enterprise-grade Spring Boot REST API for managing end-to-end procurement workfl
 - **Language:** Java 21 / 24
 - **Framework:** Spring Boot 3.3.5
 - **ORM / Persistence:** Spring Data JPA, Hibernate 6.5
-- **Database:** MySQL 8.0 (InnoDB)
+- **Database:** PostgreSQL (Supabase)
 - **Validation:** Jakarta Bean Validation (Hibernate Validator)
 - **Build Tool:** Apache Maven 3.9+
 - **Frontend Target:** Angular Single Page Application (communicating via HTTP JSON)
@@ -42,7 +42,7 @@ Three-tier layered architecture adhering to separation of concerns:
             |
             | JDBC (HikariCP)
             v
-[ MySQL Database (procurement_db) ]
+[ PostgreSQL Database (Supabase / procurement_db) ]
   - suppliers
   - products
   - purchase_requisitions
@@ -70,21 +70,21 @@ Spring Boot automatically creates and updates all database tables and constraint
 `spring.jpa.hibernate.ddl-auto=update`
 
 ### Option B: Manual SQL Setup Script
-If you prefer running manual SQL scripts in MySQL Workbench or the MySQL CLI:
+If you prefer running manual SQL scripts in pgAdmin, Supabase SQL Editor, or `psql`:
 ```bash
-mysql -u root -p < docs/schema_and_sample_data.sql
+psql -h <host> -U <user> -d <database> -f docs/schema_and_sample_data.sql
 ```
 
 ### Configuration (`application.properties`)
 Create or verify `backend/src/main/resources/application.properties`:
 ```properties
 spring.application.name=procurement-system
-server.port=8080
+server.port=${PORT:8080}
 
-spring.datasource.url=jdbc:mysql://localhost:3306/procurement_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-spring.datasource.username=root
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/procurement_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
